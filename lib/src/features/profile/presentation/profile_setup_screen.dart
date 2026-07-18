@@ -34,17 +34,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   UserModel? _currentUser;
 
   // Use the same colors as BookingDetailsScreen
-  // Colors from AppColors
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  static const Color backgroundColor = AppColors.background;
+  static const Color borderColor = AppColors.border;
+  static const Color textPrimary = AppColors.textPrimary;
+  static const Color textSecondary = AppColors.textSecondary;
+  static const Color errorColor = AppColors.error;
 
   @override
   void initState() {

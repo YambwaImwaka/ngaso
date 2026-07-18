@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/app_colors.dart';
 
 class AppColors {
   static const Color primary    = Color(0xFFFF7043);
@@ -24,6 +23,8 @@ class AppColors {
   static const Color surfaceVariant = surfaceGrey;
   static const Color accentLight   = primaryDim;
   static const Color accent        = primary;
+
+  static const Color shadow = Color(0x14000000);
 
   static const Color success = Color(0xFF22C55E);
   static const Color warning = Color(0xFFF59E0B);

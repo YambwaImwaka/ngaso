@@ -32,7 +32,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(title: const Text('Notifications')),
       body: StreamBuilder<List<NotificationModel>>(
-        stream: context.read<NotificationService>().getNotifications(user.id),
+        stream: context.read<NotificationService>().getUserNotifications(user.id),
         builder: (ctx, snap) {
           if (snap.connectionState == ConnectionState.waiting) return const Center(child: CircularProgressIndicator(strokeWidth: 2));
           final list = snap.data ?? [];
@@ -51,7 +51,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             itemBuilder: (ctx, i) {
               final n = list[i];
               return InkWell(
-                onTap: n.bookingId != null ? () => ctx.push('/booking/${n.bookingId}') : null,
+                onTap: n.relatedId != null ? () => ctx.push('/booking/${n.relatedId}') : null,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -63,7 +63,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(n.title, style: TextStyle(fontSize: 14, fontWeight: n.isRead ? FontWeight.w400 : FontWeight.w600, color: AppColors.text1)),
                       const SizedBox(height: 3),
-                      Text(n.body, style: Theme.of(ctx).textTheme.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      Text(n.message, style: Theme.of(ctx).textTheme.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
                       const SizedBox(height: 4),
                       Text(DateFormat('MMM d · h:mm a').format(n.createdAt), style: Theme.of(ctx).textTheme.labelSmall),
                     ])),
